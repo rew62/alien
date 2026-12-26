@@ -39,10 +39,11 @@ MAP[sd]="solardial|solardial.rc"
 MAP[sdr]="solardial|solardialring.rc"
 MAP[kr]="utils|kroy.lua"
 MAP[ac2]="clock|alien-clock2.lua"
-MAP[eas]="~/.conky/rew62/system|system.rc"
-MAP[ean]="~/.conky/rew62/network|network.rc"
-MAP[eaq]="~/.conky/rew62/music/eq/|eq.rc"
-MAP[eam]="~/.conky/rew62/moon|moon.rc"
+# Optional: conky-aurora widgets, expected in a sibling clone (../conky-aurora)
+MAP[eas]="../conky-aurora/system|system.rc"
+MAP[ean]="../conky-aurora/network|network.rc"
+MAP[eaq]="../conky-aurora/music/eq|eq.rc"
+MAP[eam]="../conky-aurora/moon|moon.rc"
 MAP[auzia]="~/.conky/auzia-conky|auzia.rc"
 
 # --- Named groups ---
@@ -88,6 +89,13 @@ show_help() {
     echo "    kr          killroy was here!"
     echo "    ac2         clock variant with sweep rings"
     echo "    auzia       auzia rings"
+    echo ""
+    echo "  Optional (needs conky-aurora cloned next to this repo):"
+    echo "    eas         aurora system"
+    echo "    ean         aurora network"
+    echo "    eaq         aurora equalizer"
+    echo "    eam         aurora moon"
+    echo ""
     echo "    all         launch everything"
     echo ""
     echo "  Groups:"
@@ -119,6 +127,8 @@ expanded=()
 for arg in "$@"; do
     if [[ "$arg" == "all" ]]; then
         for k in "${!MAP[@]}"; do
+            # Leave out the optional aurora widgets when conky-aurora isn't installed
+            [[ "${MAP[$k]}" == ../conky-aurora/* && ! -d "$BASE_DIR/../conky-aurora" ]] && continue
             expanded+=("$k")
         done
     elif [[ -n "${NAMED_GROUPS[$arg]}" ]]; then

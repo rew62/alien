@@ -8,7 +8,8 @@ require 'cairo'
 -- JSON DEPENDENCY FALLBACK
 -- -----------------------------------------------------------------------
 -- package.path = package.path .. ";./?.lua;../?.lua;scripts/?.lua;../scripts/?.lua"
-package.path = package.path .. ";./?.lua;../?.lua;" .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "../scripts/?.lua"
 
 local cjson = nil
 
@@ -28,7 +29,7 @@ end
 -- -----------------------------------------------------------------------
 -- LOAD .env
 -- -----------------------------------------------------------------------
---local env_path = os.getenv("HOME") .. "/.conky/alien/.env"
+--local env_path = _DIR .. "../.env"
 --local f = loadfile(env_path)
 --if f then pcall(f) end
 

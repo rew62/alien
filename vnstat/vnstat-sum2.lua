@@ -1,8 +1,8 @@
 -- vnstat-sum2.lua  Cairo-rendered vnstat day / week / month summary
 -- v1.0 2026-06-16 @rew62
 
-package.path = package.path .. ";./?.lua;../?.lua;"
-            .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "../scripts/?.lua"
 
 local cjson
 do

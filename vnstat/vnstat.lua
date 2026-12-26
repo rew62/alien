@@ -5,7 +5,8 @@
 -- JSON DEPENDENCY FALLBACK
 -- -----------------------------------------------------------------------
 -- package.path = package.path .. ";./?.lua;../?.lua;scripts/?.lua;../scripts/?.lua"
-package.path = package.path .. ";./?.lua;../?.lua;" .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "../scripts/?.lua"
 
 local cjson = nil
 
@@ -23,8 +24,7 @@ local ok, lib = pcall(require, "cjson")
 end
 
 local function _read_env_iface()
-    local home = os.getenv("HOME") or ""
-    local f = io.open(home .. "/.conky/alien/.env", "r")
+    local f = io.open(_DIR .. "../.env", "r")
     if f then
         for line in f:lines() do
             local v = line:match("^INTERFACE_NAME=(.+)$")

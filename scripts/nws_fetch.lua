@@ -2,8 +2,9 @@
 -- Atomic-safe: tmp→mv writes + mkdir lock prevents duplicate concurrent fetches
 -- v1.5 2026-05-26 @rew62  mtime gate: only re-parse when cache file changes
 
-local env_path = os.getenv("HOME") .. "/.conky/alien/.env"
-package.path = package.path .. ";./?.lua;../?.lua;" .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+local env_path = _DIR .. "../.env"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "?.lua"
 
 local _env = {}
 do

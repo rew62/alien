@@ -2,9 +2,8 @@
 -- portions of this code adapted from gtex62-clean-suite/weather.conky.conf widget by @gtex62, with modifications.
 -- v1.1 2026-05-21 @rew62
 
-local HOME        = os.getenv("HOME") or ""
-local DIR         = os.getenv("CONKY_ARC_DIR") or (HOME .. "/.conky/alien/arc")
-local ALIEN_DIR   = os.getenv("ALIEN_DIR")     or (HOME .. "/.conky/alien")
+local DIR         = os.getenv("CONKY_ARC_DIR") or debug.getinfo(1, "S").source:match("^@(.*)/") or "."
+local ALIEN_DIR   = os.getenv("ALIEN_DIR")     or (DIR .. "/..")
 local XDG         = os.getenv("XDG_CACHE_HOME") or "/dev/shm"
 local CACHE_DIR   = os.getenv("CONKY_CACHE_DIR") or (XDG .. "/conky")
 local CURRENT_PNG = CACHE_DIR .. "/icons/current.png"

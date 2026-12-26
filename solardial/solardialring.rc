@@ -1,4 +1,4 @@
-local HOME = os.getenv("HOME") or ""
+local DIR = debug.getinfo(1, "S").source:match("^@(.*)/") or "."
 
 conky.config = {
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -47,7 +47,7 @@ conky.config = {
     use_spacer            = 'none',
 
 -- Lua
-    lua_load              = HOME .. '/.conky/alien/solardial/solar_dial.lua',
+    lua_load              = DIR .. '/solar_dial.lua',
     lua_draw_hook_post    = 'draw_solar_dial',
 }
 

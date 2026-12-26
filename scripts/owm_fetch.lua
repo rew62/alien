@@ -8,15 +8,15 @@
 --   get_current()        returns _current table (nil until first fetch)
 --   owm_get(field)       returns tostring of one field, or "N/A"
 
-local HOME = os.getenv("HOME") or ""
-package.path = package.path .. ";./?.lua;../?.lua;" .. HOME .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "?.lua"
 
 ------------------------------------------------------------------------
 -- Config from .env
 ------------------------------------------------------------------------
 local _env = {}
 do
-    local ef = io.open(HOME .. "/.conky/alien/.env", "r")
+    local ef = io.open(_DIR .. "../.env", "r")
     if ef then
         for line in ef:lines() do
             local stripped = line:match("^([^#]*)") or ""
@@ -37,7 +37,7 @@ local UNITS       = _env.UNITS       or _env.units       or "imperial"
 local LANG        = _env.LANG        or "en"
 local CACHE_TTL   = tonumber(_env.CACHE_TTL) or 300
 local ICON_SOURCE = _env.ICON_SOURCE or "cdn"
-local ALIEN_DIR   = HOME .. "/.conky/alien"
+local ALIEN_DIR   = _DIR .. ".."
 
 local CACHE_DIR  = "/dev/shm/conky"
 local CACHE_JSON = CACHE_DIR .. "/owm_current.json"

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # sky_update.py - Compute planet and moon positions and write sky.vars
 # Portions of this code adapted from gtex62-clean-suite/weather.conky.conf widget by @gtex62, with modifications.
-# Requires: pip3 install --user ephem; reads LAT/LON from .conky/alien/.env
+# Requires: pip3 install --user ephem; reads LAT/LON from ../.env
 # v1.1 2026-04-09 @rew62
 """
 sky_update.py – compute planet + moon positions and write sky.vars.
 Requires: pip3 install --user ephem
-Reads location from: Environment variables LAT and LON in .conky/alien/.env
+Reads location from: Environment variables LAT and LON in ../.env
 Writes to: CONKY_CACHE_DIR/sky.vars  (default: /dev/shm/sky.vars)
 
 Keys written:
@@ -68,8 +68,8 @@ def get_latlon():
     except (KeyError, ValueError):
         pass
 
-    # 2) ~/.conky/alien/.env (unified credentials file)
-    alien_dir = os.environ.get("ALIEN_DIR") or os.path.join(HOME, ".conky", "alien")
+    # 2) ../.env relative to this script (unified credentials file)
+    alien_dir = os.environ.get("ALIEN_DIR") or os.path.dirname(SCRIPT_DIR)
     env_path = os.path.join(alien_dir, ".env")
     kv = read_vars_file(env_path)
     try:

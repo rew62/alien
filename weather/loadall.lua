@@ -2,7 +2,8 @@
 -- v1.6 2026-03-25 @rew62 (Refactored)
 
 -- package.path = package.path .. ";./?.lua;../?.lua;scripts/?.lua;../scripts/?.lua"
-package.path = package.path .. ";./?.lua;../?.lua;" .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "../scripts/?.lua"
 
 -- Logic Variables
 local update_func = nil

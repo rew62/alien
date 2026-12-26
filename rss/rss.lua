@@ -4,7 +4,7 @@
 
 local M = {}
 
-local RSS_DIR   = os.getenv("HOME") .. "/.conky/alien/rss"
+local RSS_DIR   = debug.getinfo(1, "S").source:match("^@(.*)/") or "."
 local CACHE_DIR = "/dev/shm/conky/rss"
 local FEEDS     = RSS_DIR .. "/feeds.conf"
 local IDX_FILE  = CACHE_DIR .. "/feed_idx"

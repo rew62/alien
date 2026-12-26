@@ -1,7 +1,8 @@
 -- vnstat-summary.lua - vnstat day / week / month summary conky widget
 -- v1.0 2026-05-10 @rew62
 
-package.path = package.path .. ";./?.lua;../?.lua;" .. (os.getenv("HOME") or "") .. "/.conky/alien/scripts/?.lua"
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
+package.path = package.path .. ";./?.lua;../?.lua;" .. _DIR .. "../scripts/?.lua"
 
 local cjson = nil
 local ok, lib = pcall(require, "cjson")

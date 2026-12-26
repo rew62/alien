@@ -19,9 +19,9 @@ local DW = 1400
 local DH = 800
 
 -- ── User config ───────────────────────────────────────────────────────────────
+local _DIR = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
 local function _read_env_iface()
-    local home = os.getenv("HOME") or ""
-    local f = io.open(home .. "/.conky/alien/.env", "r")
+    local f = io.open(_DIR .. "../.env", "r")
     if f then
         for line in f:lines() do
             local v = line:match("^INTERFACE_NAME=(.+)$")

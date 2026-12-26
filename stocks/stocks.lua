@@ -2,11 +2,11 @@
 -- v3.0 2026-04-13 @rew62
 -- Reads symbols.conf, fetches from Finnhub, caches to /dev/shm, renders table
 
-local HOME      = os.getenv("HOME")
+local _DIR      = debug.getinfo(1, "S").source:match("^@(.*/)") or "./"
 local CACHE_DIR = "/dev/shm/conky/stocks"
 local CACHE_TTL = 120
-local ENV_FILE  = HOME .. "/.conky/alien/.env"
-local CONF_DIR  = HOME .. "/.conky/alien/stocks"
+local ENV_FILE  = _DIR .. "../.env"
+local CONF_DIR  = _DIR
 
 -- ── Colors ────────────────────────────────────────────────────────────
 local C = {
@@ -98,7 +98,7 @@ end
 
 local function read_symbols()
     local symbols = {}
-    local f = io.open(CONF_DIR .. "/symbols.conf", "r")
+    local f = io.open(CONF_DIR .. "symbols.conf", "r")
     if not f then return symbols end
     for line in f:lines() do
         line = line:match("^%s*(.-)%s*$")

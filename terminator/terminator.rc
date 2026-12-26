@@ -1,7 +1,7 @@
 -- terminator.rc - day/night terminator Map
 -- v1.0 2026-05-04 @rew62
 
-local DIR = debug.getinfo(1, "S").source:match("@(.*/)") or (os.getenv("HOME") .. "/.conky/alien/terminator/")
+local DIR = debug.getinfo(1, "S").source:match("^@(.*)/") or "."
 
 conky.config = {
     -- Window

@@ -99,7 +99,7 @@ function conky_clock_rings()
 
       if pt['arg'] == "%I.%M" then
         value = tonumber(os.date("%I")) + tonumber(os.date("%M"))/60
-        if value > 12 then value = value - 12 end
+        if value >= 12 then value = value - 12 end
       elseif pt['arg'] == "%M.%S" then
         value = tonumber(os.date("%M")) + tonumber(os.date("%S"))/60
       else
@@ -112,6 +112,9 @@ function conky_clock_rings()
   end
 
   draw_clock_hands(cr, clock_x, clock_y)
+
+  cairo_destroy(cr)
+  cairo_surface_destroy(cs)
 end
 
 -- When loaded via lua_load, conky global is nil — skip config/text.

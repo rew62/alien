@@ -178,6 +178,7 @@ With no arguments it launches the `default` group. Use `atmux help` to list all 
 |---|---|---|
 | `ac` | `aclock/aclock.rc` | Analog clock |
 | `ac2` | `clock/alien-clock2.lua` | Analog clock rings |
+| `ac3` | `aclock2/clock_rings.conkyrc` | Ring clock with digital time |
 | `a` | `arc/arc.rc` | Arc (horizon, planets, sun/moon, weather) |
 | `e` | `earth/earth.rc` | Earth satellite image viewer |
 | `g` | `gcal/gcal.rc` | Google Calendar month-view |
@@ -217,6 +218,9 @@ With no arguments it launches the `default` group. Use `atmux help` to list all 
 ├── background.png                      - Alien theme background (3440×1440)
 ├── aclock/
 │   └── aclock.rc                       [ac] Analog clock
+├── aclock2/
+│   ├── clock_rings.conkyrc             [ac3] Ring clock with digital time
+│   └── clock_rings.lua
 ├── arc/
 │   ├── arc.rc                          [a]  Arc (horizon, planets, sun/moon, weather)
 │   ├── arc3.lua
